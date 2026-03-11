@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Codi secret</title>
+</head>
+
+<body>
+
+<h2>Introdueix el codi</h2>
+
+<input id="codi">
+<button onclick="comprovar()">Enviar</button>
+
+<p id="missatge"></p>
+
+<script>
+
+function descarregar(nom, text) {
+  const element = document.createElement('a');
+  const file = new Blob([text], {type: 'text/plain'});
+  element.href = URL.createObjectURL(file);
+  element.download = nom;
+  element.click();
+}
+
+function comprovar() {
+
+let codi = document.getElementById("codi").value.toUpperCase();
+
+if (codi == "DRAC") {
+  descarregar("pista1.txt","Aquesta és la primera pista.");
+}
+
+else if (codi == "CASTELL") {
+  descarregar("pista2.txt","Busca sota la taula del professor.");
+}
+
+else if (codi == "BOSC") {
+  descarregar("pista3.txt","La següent pista és al passadís.");
+}
+
+else {
+  document.getElementById("missatge").textContent = "Codi incorrecte";
+}
+
+}
+
+</script>
+
+</body>
+</html>
